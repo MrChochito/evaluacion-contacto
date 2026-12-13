@@ -1,0 +1,13 @@
+{
+  "testRunner": "jasmine",
+  "jasmineConfigFile": "jasmine.json",
+  "mutate": [
+    "busqueda_binaria.js"
+  ],
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "coverageAnalysis": "off",
+  "tempDirName": ".stryker-tmp"
+}

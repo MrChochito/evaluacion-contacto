@@ -1,0 +1,7 @@
+descripcion;lista;valor;esperado
+valor en el medio;1 3 5 7 9;5;2
+valor a la izquierda;1 3 5 7 9;1;0
+valor a la derecha;1 3 5 7 9;9;4
+valor ausente;1 3 5 7 9;4;-1
+lista vacía;;4;-1
+duplicados en el centro;1 3 3 3 9;3;2

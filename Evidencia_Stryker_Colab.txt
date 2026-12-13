@@ -1,0 +1,40 @@
+22:44:59 (7213) INFO ProjectReader Found 1 of 41 file(s) to be mutated.
+22:44:59 (7213) INFO Instrumenter Instrumented 1 source file(s) with 22 mutant(s)
+22:44:59 (7213) INFO ConcurrencyTokenProvider Creating 2 test runner process(es).
+22:44:59 (7213) INFO DryRunExecutor Starting initial test run (jasmine test runner with "off" coverage analysis). This may take a while.
+22:45:00 (7213) INFO DryRunExecutor Initial test run succeeded. Ran 12 tests in 0 seconds (net 244 ms, overhead 80 ms).
+
+All tests
+  ✘ Framework híbrido el espía registra la notificación del pedido (covered 0)
+  ✘ Framework híbrido genera 100 valores del tipo decimal (covered 0)
+  ✘ Framework híbrido conserva el resultado y guarda el historial del espía (covered 0)
+  ✘ Framework híbrido genera valores válidos de cada tipo (covered 0)
+  ✘ Framework híbrido rechaza un tipo o una cantidad inválidos (covered 0)
+  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 1 (covered 0)
+  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 2 (covered 0)
+  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 3 (covered 0)
+  ✓ Búsqueda binaria · pruebas basadas en propiedades coincide con la búsqueda lineal sobre la presencia del valor (killed 14)
+  ✘ Búsqueda binaria · pruebas basadas en propiedades encuentra cada valor presente y conserva el arreglo de entrada (covered 0)
+  ✘ Búsqueda binaria · pruebas de contrato acepta listas válidas y admite cualquiera de los índices duplicados (covered 0)
+  ✘ Búsqueda binaria · pruebas de contrato rechaza entradas inválidas (covered 0)
+
+[Survived] ArithmeticOperator
+busqueda_binaria.js:4:17
+-     let derecha = lista.length - 1; // Define el último índice de la lista.
++     let derecha = lista.length + 1; // Define el último índice de la lista.
+
+[Survived] EqualityOperator
+busqueda_binaria.js:15:9
+-       if (lista[medio] < valor) {
++       if (lista[medio] <= valor) {
+
+Ran 6.82 tests per mutant on average.
+---------------------|------------------|----------|-----------|------------|----------|----------|
+                     | % Mutation score |          |           |            |          |          |
+File                 |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files            |  90.91 |   90.91 |       14 |         6 |          2 |        0 |        0 |
+ busqueda_binaria.js |  90.91 |   90.91 |       14 |         6 |          2 |        0 |        0 |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+22:45:37 (7213) INFO JsonReporter Your report can be found at: file:///content/reports/mutation/mutation.json
+22:45:37 (7213) INFO MutationTestExecutor Done in 38 seconds.

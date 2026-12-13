@@ -1,0 +1,315 @@
+{
+  "origen": "simulado",
+  "ejecuciones": 167,
+  "pares_cubiertos": 139,
+  "pares_posibles": 139,
+  "validacion": {
+    "entrenamiento": 125,
+    "reserva": 42,
+    "fallas_reserva": 11,
+    "cortes": [
+      {
+        "k": 5,
+        "riesgo_manual": 5,
+        "modelo_y_riesgo": 5
+      },
+      {
+        "k": 10,
+        "riesgo_manual": 9,
+        "modelo_y_riesgo": 7
+      }
+    ]
+  },
+  "casos": [
+    {
+      "producto": "Espresso",
+      "cantidad": 5,
+      "retiro": "11:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 7,
+      "prob_fallo": 0.9359,
+      "prioridad": 6.5511
+    },
+    {
+      "producto": "Chocolate",
+      "cantidad": 5,
+      "retiro": "10:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 6,
+      "prob_fallo": 0.6343,
+      "prioridad": 3.8059
+    },
+    {
+      "producto": "Capuchino",
+      "cantidad": 5,
+      "retiro": "09:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 6,
+      "prob_fallo": 0.5812,
+      "prioridad": 3.4871
+    },
+    {
+      "producto": "Americano",
+      "cantidad": 5,
+      "retiro": "10:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 6,
+      "prob_fallo": 0.5812,
+      "prioridad": 3.4871
+    },
+    {
+      "producto": "Latte",
+      "cantidad": 2,
+      "retiro": "11:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 5,
+      "prob_fallo": 0.6532,
+      "prioridad": 3.2658
+    },
+    {
+      "producto": "Americano",
+      "cantidad": 3,
+      "retiro": "11:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 5,
+      "prob_fallo": 0.5686,
+      "prioridad": 2.8432
+    },
+    {
+      "producto": "Chocolate",
+      "cantidad": 4,
+      "retiro": "11:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 5,
+      "prob_fallo": 0.5686,
+      "prioridad": 2.8432
+    },
+    {
+      "producto": "Latte",
+      "cantidad": 2,
+      "retiro": "10:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.2037,
+      "prioridad": 0.8147
+    },
+    {
+      "producto": "Americano",
+      "cantidad": 2,
+      "retiro": "09:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1829,
+      "prioridad": 0.7315
+    },
+    {
+      "producto": "Espresso",
+      "cantidad": 1,
+      "retiro": "09:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1699,
+      "prioridad": 0.6795
+    },
+    {
+      "producto": "Espresso",
+      "cantidad": 3,
+      "retiro": "10:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1699,
+      "prioridad": 0.6795
+    },
+    {
+      "producto": "Capuchino",
+      "cantidad": 2,
+      "retiro": "10:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1519,
+      "prioridad": 0.6074
+    },
+    {
+      "producto": "Capuchino",
+      "cantidad": 3,
+      "retiro": "09:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1519,
+      "prioridad": 0.6074
+    },
+    {
+      "producto": "Capuchino",
+      "cantidad": 1,
+      "retiro": "10:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1519,
+      "prioridad": 0.6074
+    },
+    {
+      "producto": "Capuchino",
+      "cantidad": 4,
+      "retiro": "09:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1519,
+      "prioridad": 0.6074
+    },
+    {
+      "producto": "Chocolate",
+      "cantidad": 1,
+      "retiro": "09:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1519,
+      "prioridad": 0.6074
+    },
+    {
+      "producto": "Chocolate",
+      "cantidad": 2,
+      "retiro": "09:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1519,
+      "prioridad": 0.6074
+    },
+    {
+      "producto": "Espresso",
+      "cantidad": 4,
+      "retiro": "10:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1407,
+      "prioridad": 0.5627
+    },
+    {
+      "producto": "Latte",
+      "cantidad": 1,
+      "retiro": "10:00",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1407,
+      "prioridad": 0.5627
+    },
+    {
+      "producto": "Latte",
+      "cantidad": 3,
+      "retiro": "09:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1407,
+      "prioridad": 0.5627
+    },
+    {
+      "producto": "Latte",
+      "cantidad": 4,
+      "retiro": "09:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1407,
+      "prioridad": 0.5627
+    },
+    {
+      "producto": "Americano",
+      "cantidad": 1,
+      "retiro": "09:30",
+      "tarjeta": "credito",
+      "fidelizacion": "activa",
+      "impacto": 4,
+      "prob_fallo": 0.1253,
+      "prioridad": 0.5012
+    },
+    {
+      "producto": "Latte",
+      "cantidad": 5,
+      "retiro": "09:00",
+      "tarjeta": "debito",
+      "fidelizacion": "inactiva",
+      "impacto": 3,
+      "prob_fallo": 0.1608,
+      "prioridad": 0.4823
+    },
+    {
+      "producto": "Capuchino",
+      "cantidad": 1,
+      "retiro": "11:00",
+      "tarjeta": "debito",
+      "fidelizacion": "inactiva",
+      "impacto": 2,
+      "prob_fallo": 0.113,
+      "prioridad": 0.226
+    },
+    {
+      "producto": "Chocolate",
+      "cantidad": 4,
+      "retiro": "10:30",
+      "tarjeta": "credito",
+      "fidelizacion": "inactiva",
+      "impacto": 3,
+      "prob_fallo": 0.0492,
+      "prioridad": 0.1476
+    },
+    {
+      "producto": "Americano",
+      "cantidad": 3,
+      "retiro": "10:00",
+      "tarjeta": "credito",
+      "fidelizacion": "inactiva",
+      "impacto": 3,
+      "prob_fallo": 0.0397,
+      "prioridad": 0.1192
+    },
+    {
+      "producto": "Americano",
+      "cantidad": 4,
+      "retiro": "10:30",
+      "tarjeta": "debito",
+      "fidelizacion": "activa",
+      "impacto": 2,
+      "prob_fallo": 0.0565,
+      "prioridad": 0.113
+    },
+    {
+      "producto": "Chocolate",
+      "cantidad": 3,
+      "retiro": "10:00",
+      "tarjeta": "debito",
+      "fidelizacion": "activa",
+      "impacto": 2,
+      "prob_fallo": 0.0457,
+      "prioridad": 0.0914
+    },
+    {
+      "producto": "Espresso",
+      "cantidad": 2,
+      "retiro": "09:30",
+      "tarjeta": "debito",
+      "fidelizacion": "inactiva",
+      "impacto": 1,
+      "prob_fallo": 0.0194,
+      "prioridad": 0.0194
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "complejidad": [
+    {
+      "archivo": "p1s1_framework_hibrido.spec.js",
+      "prueba": "(generada dinámicamente)",
+      "ciclomatica": 1
+    },
+    {
+      "archivo": "p1s1_framework_hibrido.spec.js",
+      "prueba": "el espía registra la notificación del pedido",
+      "ciclomatica": 1
+    },
+    {
+      "archivo": "p1s1_framework_hibrido.spec.js",
+      "prueba": "genera 100 valores del tipo decimal",
+      "ciclomatica": 1
+    },
+    {
+      "archivo": "p1s1_framework_hibrido.spec.js",
+      "prueba": "conserva el resultado y guarda el historial del espía",
+      "ciclomatica": 1
+    },
+    {
+      "archivo": "p1s1_framework_hibrido.spec.js",
+      "prueba": "genera valores válidos de cada tipo",
+      "ciclomatica": 9
+    },
+    {
+      "archivo": "p1s1_framework_hibrido.spec.js",
+      "prueba": "rechaza un tipo o una cantidad inválidos",
+      "ciclomatica": 1
+    },
+    {
+      "archivo": "p1s2_busqueda_avanzada.spec.js",
+      "prueba": "coincide con la búsqueda lineal sobre la presencia del valor",
+      "ciclomatica": 4
+    },
+    {
+      "archivo": "p1s2_busqueda_avanzada.spec.js",
+      "prueba": "encuentra cada valor presente y conserva el arreglo de entrada",
+      "ciclomatica": 1
+    },
+    {
+      "archivo": "p1s2_busqueda_avanzada.spec.js",
+      "prueba": "acepta listas válidas y admite cualquiera de los índices duplicados",
+      "ciclomatica": 1
+    },
+    {
+      "archivo": "p1s2_busqueda_avanzada.spec.js",
+      "prueba": "rechaza entradas inválidas",
+      "ciclomatica": 1
+    }
+  ],
+  "ejecucion": [
+    {
+      "prueba": "Búsqueda binaria · pruebas basadas en propiedades encuentra cada valor presente y conserva el arreglo de entrada",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 101.40557100000001
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 90.46614399999999
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 97.55151199999999
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 94.567423
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 101.003141
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 96.9987582
+    },
+    {
+      "prueba": "Búsqueda binaria · pruebas basadas en propiedades coincide con la búsqueda lineal sobre la presencia del valor",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 9.447168000000005
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 8.08722800000001
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 10.035196999999997
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 12.004746000000011
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 13.401226000000008
+        }
+      ],
+      "ciclomatica": 4,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 10.595113000000007
+    },
+    {
+      "prueba": "Búsqueda binaria · pruebas de contrato acepta listas válidas y admite cualquiera de los índices duplicados",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.5900800000000004
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.4744399999999871
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.6292899999999975
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 1.5646300000000082
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 3.3385079999999903
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 1.3193895999999967
+    },
+    {
+      "prueba": "Búsqueda binaria · pruebas de contrato rechaza entradas inválidas",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.6144099999999924
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.24616999999997802
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.6558899999999994
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 2.853379000000004
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 1.1579599999999886
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 1.1055617999999925
+    },
+    {
+      "prueba": "Framework híbrido el espía registra la notificación del pedido",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.4070700000000045
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.6179390000000069
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 2.57042899999999
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.44284999999999286
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.5255700000000161
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.9127716000000021
+    },
+    {
+      "prueba": "Framework híbrido genera 100 valores del tipo decimal",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.35687999999998965
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.5101599999999991
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.667349999999999
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.2235300000000109
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.1865799999999922
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.38889999999999814
+    },
+    {
+      "prueba": "Framework híbrido rechaza un tipo o una cantidad inválidos",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.17957899999998972
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.9219099999999969
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.6805400000000077
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.3190390000000036
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.6197599999999852
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.5441655999999966
+    },
+    {
+      "prueba": "Framework híbrido Subtotal, IVA y redondeo caso de integración 2",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.18501000000000545
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.7006399999999928
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.13321000000000538
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.13078000000001566
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.2854899999999816
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.28702600000000017
+    },
+    {
+      "prueba": "Framework híbrido Subtotal, IVA y redondeo caso de integración 3",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.23174899999997933
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.5234399999999937
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.1282500000000084
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.08761900000001788
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.31574000000000524
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.2573596000000009
+    },
+    {
+      "prueba": "Framework híbrido Subtotal, IVA y redondeo caso de integración 1",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.13197999999999865
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 3.3560389999999956
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.18870000000001141
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.3517400000000066
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.23352000000002704
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.8523958000000078
+    },
+    {
+      "prueba": "Framework híbrido conserva el resultado y guarda el historial del espía",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.4078299999999899
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 1.0502099999999928
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 2.0448299999999904
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.3994600000000048
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.5895399999999995
+        }
+      ],
+      "ciclomatica": 1,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.8983739999999955
+    },
+    {
+      "prueba": "Framework híbrido genera valores válidos de cada tipo",
+      "estados": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "rondas": [
+        {
+          "semilla": "4217",
+          "estado": "passed",
+          "tiempo_ms": 0.4715900000000204
+        },
+        {
+          "semilla": "4218",
+          "estado": "passed",
+          "tiempo_ms": 0.9337400000000002
+        },
+        {
+          "semilla": "4219",
+          "estado": "passed",
+          "tiempo_ms": 0.8816600000000108
+        },
+        {
+          "semilla": "4220",
+          "estado": "passed",
+          "tiempo_ms": 0.36124000000000933
+        },
+        {
+          "semilla": "4221",
+          "estado": "passed",
+          "tiempo_ms": 0.7662890000000004
+        }
+      ],
+      "ciclomatica": 9,
+      "inestable": false,
+      "fallas": 0,
+      "tiempo_promedio_ms": 0.6829038000000083
+    }
+  ],
+  "cobertura_vs_defectos": {
+    "ramas_pct": 100,
+    "mutacion": "Stryker",
+    "estados": {
+      "Survived": 2,
+      "Killed": 14,
+      "Timeout": 6
+    },
+    "comparacion_controlada": {
+      "ramas_inicial_pct": 50,
+      "detectados_inicial": 1,
+      "detectados_ampliada": 4,
+      "total": 4
+    },
+    "alcance": "Cobertura de busqueda_binaria.js, separado de las pruebas."
+  }
+}

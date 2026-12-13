@@ -1,0 +1,1224 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard de pruebas</title>
+<style>
+body{font:16px system-ui;color:#142638;background:#edf3f7;max-width:1050px;margin:40px auto;padding:0 20px}
+header,section{background:white;padding:22px;margin:16px 0;border:1px solid #cddce7;border-radius:12px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;border-bottom:1px solid #cddce7;padding:10px}
+th:first-child{width:34%}th:nth-child(2),th:nth-child(3){width:13%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f8;padding:12px;max-height:350px;overflow:auto}
+details{margin:8px 0}[data-estado=Fallida] td:nth-child(2){color:#a02020}
+</style><header><h1>Dashboard de pruebas</h1><p>Evaluación en Contacto con el Docente</p></header>
+<section><h2>Etapas del pipeline</h2><label>Estado <select id="estado"><option>Todas</option>
+<option>Correcta</option><option>Fallida</option></select></label>
+<table><thead><tr><th>Etapa</th><th>Estado</th><th>Segundos</th><th>Evidencia</th></tr></thead><tbody><tr data-estado="Correcta"><td>Análisis estático (ESLint)</td><td>Correcta</td><td>0.33</td><td><details><summary>Ver salida</summary><pre>/content/p1s2_busqueda_avanzada.spec.js
+  8:1  warning  Function &#x27;conContrato&#x27; has a complexity of 12. Maximum allowed is 5  complexity
+
+✖ 1 problem (0 errors, 1 warning)</pre></details></td></tr><tr data-estado="Correcta"><td>Unitarias y cobertura (Jasmine + c8)</td><td>Correcta</td><td>0.55</td><td><details><summary>Ver salida</summary><pre>Randomized with seed 57208
+Started
+............
+
+
+12 specs, 0 failures
+Finished in 0.134 seconds
+Randomized with seed 57208 (jasmine --random=true --seed=57208)
+--------------------------------|---------|----------|---------|---------|-------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------------------|---------|----------|---------|---------|-------------------
+All files                       |   99.06 |    98.79 |     100 |   99.06 |                   
+ busqueda_binaria.js            |     100 |      100 |     100 |     100 |                   
+ p1s1_framework_hibrido.spec.js |     100 |      100 |     100 |     100 |                   
+ p1s2_busqueda_avanzada.spec.js |   97.72 |    97.05 |     100 |   97.72 | 27-28             
+--------------------------------|---------|----------|---------|---------|-------------------</pre></details></td></tr><tr data-estado="Correcta"><td>Mutación (Stryker)</td><td>Correcta</td><td>39.39</td><td><details><summary>Ver salida</summary><pre>22:44:59 (7213) INFO ProjectReader Found 1 of 41 file(s) to be mutated.
+22:44:59 (7213) INFO Instrumenter Instrumented 1 source file(s) with 22 mutant(s)
+22:44:59 (7213) INFO ConcurrencyTokenProvider Creating 2 test runner process(es).
+22:44:59 (7213) INFO DryRunExecutor Starting initial test run (jasmine test runner with &quot;off&quot; coverage analysis). This may take a while.
+22:45:00 (7213) INFO DryRunExecutor Initial test run succeeded. Ran 12 tests in 0 seconds (net 244 ms, overhead 80 ms).
+
+All tests
+  ✘ Framework híbrido el espía registra la notificación del pedido (covered 0)
+  ✘ Framework híbrido genera 100 valores del tipo decimal (covered 0)
+  ✘ Framework híbrido conserva el resultado y guarda el historial del espía (covered 0)
+  ✘ Framework híbrido genera valores válidos de cada tipo (covered 0)
+  ✘ Framework híbrido rechaza un tipo o una cantidad inválidos (covered 0)
+  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 1 (covered 0)
+  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 2 (covered 0)
+  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 3 (covered 0)
+  ✓ Búsqueda binaria · pruebas basadas en propiedades coincide con la búsqueda lineal sobre la presencia del valor (killed 14)
+  ✘ Búsqueda binaria · pruebas basadas en propiedades encuentra cada valor presente y conserva el arreglo de entrada (covered 0)
+  ✘ Búsqueda binaria · pruebas de contrato acepta listas válidas y admite cualquiera de los índices duplicados (covered 0)
+  ✘ Búsqueda binaria · pruebas de contrato rechaza entradas inválidas (covered 0)
+
+[Survived] ArithmeticOperator
+busqueda_binaria.js:4:17
+-     let derecha = lista.length - 1; // Define el último índice de la lista.
++     let derecha = lista.length + 1; // Define el último índice de la lista.
+
+[Survived] EqualityOperator
+busqueda_binaria.js:15:9
+-       if (lista[medio] &lt; valor) {
++       if (lista[medio] &lt;= valor) {
+
+Ran 6.82 tests per mutant on average.
+---------------------|------------------|----------|-----------|------------|----------|----------|
+                     | % Mutation score |          |           |            |          |          |
+File                 |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files            |  90.91 |   90.91 |       14 |         6 |          2 |        0 |        0 |
+ busqueda_binaria.js |  90.91 |   90.91 |       14 |         6 |          2 |        0 |        0 |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+22:45:37 (7213) INFO JsonReporter Your report can be found at: file:///content/reports/mutation/mutation.json
+22:45:37 (7213) INFO MutationTestExecutor Done in 38 seconds.</pre></details></td></tr><tr data-estado="Correcta"><td>Comparación con mutantes controlados</td><td>Correcta</td><td>2.25</td><td><details><summary>Ver salida</summary><pre>[{&quot;nombre&quot;: &quot;excluir último índice viable&quot;, &quot;status&quot;: &quot;Killed&quot;, &quot;inicial&quot;: &quot;Survived&quot;}, {&quot;nombre&quot;: &quot;omitir último elemento&quot;, &quot;status&quot;: &quot;Killed&quot;, &quot;inicial&quot;: &quot;Survived&quot;}, {&quot;nombre&quot;: &quot;devolver la posición siguiente&quot;, &quot;status&quot;: &quot;Killed&quot;, &quot;inicial&quot;: &quot;Killed&quot;}, {&quot;nombre&quot;: &quot;devolver cero si no se encuentra&quot;, &quot;status&quot;: &quot;Killed&quot;, &quot;inicial&quot;: &quot;Survived&quot;}]</pre></details></td></tr><tr data-estado="Correcta"><td>Métricas avanzadas</td><td>Correcta</td><td>1.22</td><td><details><summary>Ver salida</summary><pre>12 pruebas, cinco repeticiones por prueba.
+0 pruebas inestables observadas.
+{
+  ramas_pct: 100,
+  mutacion: &#x27;Stryker&#x27;,
+  estados: { Survived: 2, Killed: 14, Timeout: 6 },
+  comparacion_controlada: {
+    ramas_inicial_pct: 50,
+    detectados_inicial: 1,
+    detectados_ampliada: 4,
+    total: 4
+  },
+  alcance: &#x27;Cobertura de busqueda_binaria.js, separado de las pruebas.&#x27;
+}</pre></details></td></tr><tr data-estado="Correcta"><td>Combinatorias</td><td>Correcta</td><td>0.05</td><td><details><summary>Ver salida</summary><pre>29 casos, 139/139 pares; historial: simulado
+Validación: {&#x27;entrenamiento&#x27;: 125, &#x27;reserva&#x27;: 42, &#x27;fallas_reserva&#x27;: 11, &#x27;cortes&#x27;: [{&#x27;k&#x27;: 5, &#x27;riesgo_manual&#x27;: 5, &#x27;modelo_y_riesgo&#x27;: 5}, {&#x27;k&#x27;: 10, &#x27;riesgo_manual&#x27;: 9, &#x27;modelo_y_riesgo&#x27;: 7}]}
+{&#x27;producto&#x27;: &#x27;Espresso&#x27;, &#x27;cantidad&#x27;: 5, &#x27;retiro&#x27;: &#x27;11:00&#x27;, &#x27;tarjeta&#x27;: &#x27;credito&#x27;, &#x27;fidelizacion&#x27;: &#x27;activa&#x27;, &#x27;impacto&#x27;: 7, &#x27;prob_fallo&#x27;: 0.9359, &#x27;prioridad&#x27;: 6.5511}
+{&#x27;producto&#x27;: &#x27;Chocolate&#x27;, &#x27;cantidad&#x27;: 5, &#x27;retiro&#x27;: &#x27;10:30&#x27;, &#x27;tarjeta&#x27;: &#x27;credito&#x27;, &#x27;fidelizacion&#x27;: &#x27;activa&#x27;, &#x27;impacto&#x27;: 6, &#x27;prob_fallo&#x27;: 0.6343, &#x27;prioridad&#x27;: 3.8059}
+{&#x27;producto&#x27;: &#x27;Capuchino&#x27;, &#x27;cantidad&#x27;: 5, &#x27;retiro&#x27;: &#x27;09:30&#x27;, &#x27;tarjeta&#x27;: &#x27;credito&#x27;, &#x27;fidelizacion&#x27;: &#x27;activa&#x27;, &#x27;impacto&#x27;: 6, &#x27;prob_fallo&#x27;: 0.5812, &#x27;prioridad&#x27;: 3.4871}
+{&#x27;producto&#x27;: &#x27;Americano&#x27;, &#x27;cantidad&#x27;: 5, &#x27;retiro&#x27;: &#x27;10:00&#x27;, &#x27;tarjeta&#x27;: &#x27;credito&#x27;, &#x27;fidelizacion&#x27;: &#x27;activa&#x27;, &#x27;impacto&#x27;: 6, &#x27;prob_fallo&#x27;: 0.5812, &#x27;prioridad&#x27;: 3.4871}
+{&#x27;producto&#x27;: &#x27;Latte&#x27;, &#x27;cantidad&#x27;: 2, &#x27;retiro&#x27;: &#x27;11:00&#x27;, &#x27;tarjeta&#x27;: &#x27;credito&#x27;, &#x27;fidelizacion&#x27;: &#x27;activa&#x27;, &#x27;impacto&#x27;: 5, &#x27;prob_fallo&#x27;: 0.6532, &#x27;prioridad&#x27;: 3.2658}</pre></details></td></tr><tr data-estado="Correcta"><td>Casos sin código (CSV)</td><td>Correcta</td><td>0.03</td><td><details><summary>Ver salida</summary><pre>✓ valor en el medio: esperado 2, obtenido 2
+✓ valor a la izquierda: esperado 0, obtenido 0
+✓ valor a la derecha: esperado 4, obtenido 4
+✓ valor ausente: esperado -1, obtenido -1
+✓ lista vacía: esperado -1, obtenido -1
+✓ duplicados en el centro: esperado 2, obtenido 2</pre></details></td></tr><tr data-estado="Correcta"><td>Modelo de confiabilidad</td><td>Correcta</td><td>0.56</td><td><details><summary>Ver salida</summary><pre>{
+  &quot;origen&quot;: &quot;simulado&quot;,
+  &quot;modulos&quot;: [
+    {
+      &quot;modulo&quot;: &quot;pedidos&quot;,
+      &quot;complejidad&quot;: 5,
+      &quot;uso&quot;: 0.5,
+      &quot;ventanas&quot;: 4,
+      &quot;mae_temporal&quot;: {
+        &quot;exponencial&quot;: 0.39700263381807854,
+        &quot;logaritmico&quot;: 0.39862072544163407,
+        &quot;combinado&quot;: 0.3850842258276331,
+        &quot;combinado_ajustado&quot;: 0.44328224745026135,
+        &quot;ultimo_incremento&quot;: 0.5
+      },
+      &quot;pesos&quot;: [
+        0.5002893972856173,
+        0.49971060271438283
+      ],
+      &quot;incrementos&quot;: [
+        0.4248611524144845,
+        0.6203984690420761
+      ],
+      &quot;fallas_previstas&quot;: 0.3135439336557669,
+      &quot;prob_sin_falla&quot;: 0.7308522692862455
+    },
+    {
+      &quot;modulo&quot;: &quot;busqueda&quot;,
+      &quot;complejidad&quot;: 4,
+      &quot;uso&quot;: 0.35,
+      &quot;ventanas&quot;: 4,
+      &quot;mae_temporal&quot;: {
+        &quot;exponencial&quot;: 0.4480263571685381,
+        &quot;logaritmico&quot;: 0.5037168047086178,
+        &quot;combinado&quot;: 0.476466418208524,
+        &quot;combinado_ajustado&quot;: 0.34115273332893087,
+        &quot;ultimo_incremento&quot;: 0.75
+      },
+      &quot;pesos&quot;: [
+        0.5094334846370345,
+        0.4905665153629655
+      ],
+      &quot;incrementos&quot;: [
+        0.141901702900479,
+        0.2975761689983969
+      ],
+      &quot;fallas_previstas&quot;: 0.08785382926421269,
+      &quot;prob_sin_falla&quot;: 0.9158947439479785
+    },
+    {
+      &quot;modulo&quot;: &quot;fidelizacion&quot;,
+      &quot;complejidad&quot;: 3,
+      &quot;uso&quot;: 0.15,
+      &quot;ventanas&quot;: 4,
+      &quot;mae_temporal&quot;: {
+        &quot;exponencial&quot;: 0.4368872038088264,
+        &quot;logaritmico&quot;: 0.4488398652952591,
+        &quot;combinado&quot;: 0.44305902665368496,
+        &quot;combinado_ajustado&quot;: 0.28185473939785805,
+        &quot;ultimo_incremento&quot;: 0.75
+      },
+      &quot;pesos&quot;: [
+        0.502070996528813,
+        0.49792900347118707
+      ],
+      &quot;incrementos&quot;: [
+        0.1839047744848754,
+        0.2550723563607562
+      ],
+      &quot;fallas_previstas&quot;: 0.03619129430528484,
+      &quot;prob_sin_falla&quot;: 0.9644557809369937
+    }
+  ]
+}</pre></details></td></tr><tr data-estado="Correcta"><td>Comparación estadística</td><td>Correcta</td><td>0.88</td><td><details><summary>Ver salida</summary><pre>{
+  &quot;origen&quot;: &quot;simulado; sin mediciones de Selenium IDE o WebDriver&quot;,
+  &quot;herramientas&quot;: {
+    &quot;Selenium IDE&quot;: {
+      &quot;media_desarrollo&quot;: 9.5,
+      &quot;varianza_desarrollo&quot;: 3.5,
+      &quot;media_mantenimiento&quot;: 3.8333333333333335,
+      &quot;defectos&quot;: 9,
+      &quot;costo_usd&quot;: 39.0,
+      &quot;beneficio_usd&quot;: 144.0,
+      &quot;roi_6_meses&quot;: 2.6923076923076925
+    },
+    &quot;Jasmine&quot;: {
+      &quot;media_desarrollo&quot;: 6.5,
+      &quot;varianza_desarrollo&quot;: 3.5,
+      &quot;media_mantenimiento&quot;: 2.1666666666666665,
+      &quot;defectos&quot;: 9,
+      &quot;costo_usd&quot;: 23.4,
+      &quot;beneficio_usd&quot;: 144.0,
+      &quot;roi_6_meses&quot;: 5.153846153846154
+    },
+    &quot;Selenium WebDriver&quot;: {
+      &quot;media_desarrollo&quot;: 13,
+      &quot;varianza_desarrollo&quot;: 5.6,
+      &quot;media_mantenimiento&quot;: 4.833333333333333,
+      &quot;defectos&quot;: 9,
+      &quot;costo_usd&quot;: 50.4,
+      &quot;beneficio_usd&quot;: 144.0,
+      &quot;roi_6_meses&quot;: 1.857142857142857
+    }
+  },
+  &quot;friedman&quot;: {
+    &quot;estadistico&quot;: 12.0,
+    &quot;p&quot;: 0.002478752176666357,
+    &quot;alfa&quot;: 0.05
+  },
+  &quot;spearman_desarrollo_mantenimiento&quot;: {
+    &quot;Selenium IDE&quot;: {
+      &quot;rho&quot;: 0.9121593238215745,
+      &quot;p&quot;: 0.01123508794405949
+    },
+    &quot;Jasmine&quot;: {
+      &quot;rho&quot;: 0.9258200997725515,
+      &quot;p&quot;: 0.008049893100837698
+    },
+    &quot;Selenium WebDriver&quot;: {
+      &quot;rho&quot;: 0.9276336570439175,
+      &quot;p&quot;: 0.007665844187473165
+    }
+  }
+}</pre></details></td></tr></tbody></table></section><section><h2>Resultados por sección</h2><h3>Métricas por prueba</h3><table><thead><tr><th>Prueba</th><th>Rondas</th><th>Ciclomática</th><th>Fallos</th><th>Inestable</th><th>Media (ms)</th></tr></thead><tbody><tr><td>Búsqueda binaria · pruebas basadas en propiedades encuentra cada valor presente y conserva el arreglo de entrada</td><td>5</td><td>1</td><td>0</td><td>No</td><td>96.999</td></tr><tr><td>Búsqueda binaria · pruebas basadas en propiedades coincide con la búsqueda lineal sobre la presencia del valor</td><td>5</td><td>4</td><td>0</td><td>No</td><td>10.595</td></tr><tr><td>Búsqueda binaria · pruebas de contrato acepta listas válidas y admite cualquiera de los índices duplicados</td><td>5</td><td>1</td><td>0</td><td>No</td><td>1.319</td></tr><tr><td>Búsqueda binaria · pruebas de contrato rechaza entradas inválidas</td><td>5</td><td>1</td><td>0</td><td>No</td><td>1.106</td></tr><tr><td>Framework híbrido el espía registra la notificación del pedido</td><td>5</td><td>1</td><td>0</td><td>No</td><td>0.913</td></tr><tr><td>Framework híbrido genera 100 valores del tipo decimal</td><td>5</td><td>1</td><td>0</td><td>No</td><td>0.389</td></tr><tr><td>Framework híbrido rechaza un tipo o una cantidad inválidos</td><td>5</td><td>1</td><td>0</td><td>No</td><td>0.544</td></tr><tr><td>Framework híbrido Subtotal, IVA y redondeo caso de integración 2</td><td>5</td><td>1</td><td>0</td><td>No</td><td>0.287</td></tr><tr><td>Framework híbrido Subtotal, IVA y redondeo caso de integración 3</td><td>5</td><td>1</td><td>0</td><td>No</td><td>0.257</td></tr><tr><td>Framework híbrido Subtotal, IVA y redondeo caso de integración 1</td><td>5</td><td>1</td><td>0</td><td>No</td><td>0.852</td></tr><tr><td>Framework híbrido conserva el resultado y guarda el historial del espía</td><td>5</td><td>1</td><td>0</td><td>No</td><td>0.898</td></tr><tr><td>Framework híbrido genera valores válidos de cada tipo</td><td>5</td><td>9</td><td>0</td><td>No</td><td>0.683</td></tr></tbody></table><details><summary>Métricas avanzadas</summary><pre>{
+  &quot;complejidad&quot;: [
+    {
+      &quot;archivo&quot;: &quot;p1s1_framework_hibrido.spec.js&quot;,
+      &quot;prueba&quot;: &quot;(generada dinámicamente)&quot;,
+      &quot;ciclomatica&quot;: 1
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s1_framework_hibrido.spec.js&quot;,
+      &quot;prueba&quot;: &quot;el espía registra la notificación del pedido&quot;,
+      &quot;ciclomatica&quot;: 1
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s1_framework_hibrido.spec.js&quot;,
+      &quot;prueba&quot;: &quot;genera 100 valores del tipo decimal&quot;,
+      &quot;ciclomatica&quot;: 1
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s1_framework_hibrido.spec.js&quot;,
+      &quot;prueba&quot;: &quot;conserva el resultado y guarda el historial del espía&quot;,
+      &quot;ciclomatica&quot;: 1
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s1_framework_hibrido.spec.js&quot;,
+      &quot;prueba&quot;: &quot;genera valores válidos de cada tipo&quot;,
+      &quot;ciclomatica&quot;: 9
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s1_framework_hibrido.spec.js&quot;,
+      &quot;prueba&quot;: &quot;rechaza un tipo o una cantidad inválidos&quot;,
+      &quot;ciclomatica&quot;: 1
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s2_busqueda_avanzada.spec.js&quot;,
+      &quot;prueba&quot;: &quot;coincide con la búsqueda lineal sobre la presencia del valor&quot;,
+      &quot;ciclomatica&quot;: 4
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s2_busqueda_avanzada.spec.js&quot;,
+      &quot;prueba&quot;: &quot;encuentra cada valor presente y conserva el arreglo de entrada&quot;,
+      &quot;ciclomatica&quot;: 1
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s2_busqueda_avanzada.spec.js&quot;,
+      &quot;prueba&quot;: &quot;acepta listas válidas y admite cualquiera de los índices duplicados&quot;,
+      &quot;ciclomatica&quot;: 1
+    },
+    {
+      &quot;archivo&quot;: &quot;p1s2_busqueda_avanzada.spec.js&quot;,
+      &quot;prueba&quot;: &quot;rechaza entradas inválidas&quot;,
+      &quot;ciclomatica&quot;: 1
+    }
+  ],
+  &quot;ejecucion&quot;: [
+    {
+      &quot;prueba&quot;: &quot;Búsqueda binaria · pruebas basadas en propiedades encuentra cada valor presente y conserva el arreglo de entrada&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 101.40557100000001
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 90.46614399999999
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 97.55151199999999
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 94.567423
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 101.003141
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 96.9987582
+    },
+    {
+      &quot;prueba&quot;: &quot;Búsqueda binaria · pruebas basadas en propiedades coincide con la búsqueda lineal sobre la presencia del valor&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 9.447168000000005
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 8.08722800000001
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 10.035196999999997
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 12.004746000000011
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 13.401226000000008
+        }
+      ],
+      &quot;ciclomatica&quot;: 4,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 10.595113000000007
+    },
+    {
+      &quot;prueba&quot;: &quot;Búsqueda binaria · pruebas de contrato acepta listas válidas y admite cualquiera de los índices duplicados&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.5900800000000004
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.4744399999999871
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.6292899999999975
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 1.5646300000000082
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 3.3385079999999903
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 1.3193895999999967
+    },
+    {
+      &quot;prueba&quot;: &quot;Búsqueda binaria · pruebas de contrato rechaza entradas inválidas&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.6144099999999924
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.24616999999997802
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.6558899999999994
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 2.853379000000004
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 1.1579599999999886
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 1.1055617999999925
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido el espía registra la notificación del pedido&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.4070700000000045
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.6179390000000069
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 2.57042899999999
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.44284999999999286
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.5255700000000161
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.9127716000000021
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido genera 100 valores del tipo decimal&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.35687999999998965
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.5101599999999991
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.667349999999999
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.2235300000000109
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.1865799999999922
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.38889999999999814
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido rechaza un tipo o una cantidad inválidos&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.17957899999998972
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.9219099999999969
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.6805400000000077
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.3190390000000036
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.6197599999999852
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.5441655999999966
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido Subtotal, IVA y redondeo caso de integración 2&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.18501000000000545
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.7006399999999928
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.13321000000000538
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.13078000000001566
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.2854899999999816
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.28702600000000017
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido Subtotal, IVA y redondeo caso de integración 3&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.23174899999997933
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.5234399999999937
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.1282500000000084
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.08761900000001788
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.31574000000000524
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.2573596000000009
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido Subtotal, IVA y redondeo caso de integración 1&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.13197999999999865
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 3.3560389999999956
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.18870000000001141
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.3517400000000066
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.23352000000002704
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.8523958000000078
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido conserva el resultado y guarda el historial del espía&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.4078299999999899
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 1.0502099999999928
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 2.0448299999999904
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.3994600000000048
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.5895399999999995
+        }
+      ],
+      &quot;ciclomatica&quot;: 1,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.8983739999999955
+    },
+    {
+      &quot;prueba&quot;: &quot;Framework híbrido genera valores válidos de cada tipo&quot;,
+      &quot;estados&quot;: [
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;,
+        &quot;passed&quot;
+      ],
+      &quot;rondas&quot;: [
+        {
+          &quot;semilla&quot;: &quot;4217&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.4715900000000204
+        },
+        {
+          &quot;semilla&quot;: &quot;4218&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.9337400000000002
+        },
+        {
+          &quot;semilla&quot;: &quot;4219&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.8816600000000108
+        },
+        {
+          &quot;semilla&quot;: &quot;4220&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.36124000000000933
+        },
+        {
+          &quot;semilla&quot;: &quot;4221&quot;,
+          &quot;estado&quot;: &quot;passed&quot;,
+          &quot;tiempo_ms&quot;: 0.7662890000000004
+        }
+      ],
+      &quot;ciclomatica&quot;: 9,
+      &quot;inestable&quot;: false,
+      &quot;fallas&quot;: 0,
+      &quot;tiempo_promedio_ms&quot;: 0.6829038000000083
+    }
+  ],
+  &quot;cobertura_vs_defectos&quot;: {
+    &quot;ramas_pct&quot;: 100,
+    &quot;mutacion&quot;: &quot;Stryker&quot;,
+    &quot;estados&quot;: {
+      &quot;Survived&quot;: 2,
+      &quot;Killed&quot;: 14,
+      &quot;Timeout&quot;: 6
+    },
+    &quot;comparacion_controlada&quot;: {
+      &quot;ramas_inicial_pct&quot;: 50,
+      &quot;detectados_inicial&quot;: 1,
+      &quot;detectados_ampliada&quot;: 4,
+      &quot;total&quot;: 4
+    },
+    &quot;alcance&quot;: &quot;Cobertura de busqueda_binaria.js, separado de las pruebas.&quot;
+  }
+}</pre></details><details><summary>Casos por riesgo</summary><pre>{
+  &quot;origen&quot;: &quot;simulado&quot;,
+  &quot;ejecuciones&quot;: 167,
+  &quot;pares_cubiertos&quot;: 139,
+  &quot;pares_posibles&quot;: 139,
+  &quot;validacion&quot;: {
+    &quot;entrenamiento&quot;: 125,
+    &quot;reserva&quot;: 42,
+    &quot;fallas_reserva&quot;: 11,
+    &quot;cortes&quot;: [
+      {
+        &quot;k&quot;: 5,
+        &quot;riesgo_manual&quot;: 5,
+        &quot;modelo_y_riesgo&quot;: 5
+      },
+      {
+        &quot;k&quot;: 10,
+        &quot;riesgo_manual&quot;: 9,
+        &quot;modelo_y_riesgo&quot;: 7
+      }
+    ]
+  },
+  &quot;casos&quot;: [
+    {
+      &quot;producto&quot;: &quot;Espresso&quot;,
+      &quot;cantidad&quot;: 5,
+      &quot;retiro&quot;: &quot;11:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 7,
+      &quot;prob_fallo&quot;: 0.9359,
+      &quot;prioridad&quot;: 6.5511
+    },
+    {
+      &quot;producto&quot;: &quot;Chocolate&quot;,
+      &quot;cantidad&quot;: 5,
+      &quot;retiro&quot;: &quot;10:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 6,
+      &quot;prob_fallo&quot;: 0.6343,
+      &quot;prioridad&quot;: 3.8059
+    },
+    {
+      &quot;producto&quot;: &quot;Capuchino&quot;,
+      &quot;cantidad&quot;: 5,
+      &quot;retiro&quot;: &quot;09:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 6,
+      &quot;prob_fallo&quot;: 0.5812,
+      &quot;prioridad&quot;: 3.4871
+    },
+    {
+      &quot;producto&quot;: &quot;Americano&quot;,
+      &quot;cantidad&quot;: 5,
+      &quot;retiro&quot;: &quot;10:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 6,
+      &quot;prob_fallo&quot;: 0.5812,
+      &quot;prioridad&quot;: 3.4871
+    },
+    {
+      &quot;producto&quot;: &quot;Latte&quot;,
+      &quot;cantidad&quot;: 2,
+      &quot;retiro&quot;: &quot;11:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 5,
+      &quot;prob_fallo&quot;: 0.6532,
+      &quot;prioridad&quot;: 3.2658
+    },
+    {
+      &quot;producto&quot;: &quot;Americano&quot;,
+      &quot;cantidad&quot;: 3,
+      &quot;retiro&quot;: &quot;11:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 5,
+      &quot;prob_fallo&quot;: 0.5686,
+      &quot;prioridad&quot;: 2.8432
+    },
+    {
+      &quot;producto&quot;: &quot;Chocolate&quot;,
+      &quot;cantidad&quot;: 4,
+      &quot;retiro&quot;: &quot;11:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 5,
+      &quot;prob_fallo&quot;: 0.5686,
+      &quot;prioridad&quot;: 2.8432
+    },
+    {
+      &quot;producto&quot;: &quot;Latte&quot;,
+      &quot;cantidad&quot;: 2,
+      &quot;retiro&quot;: &quot;10:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.2037,
+      &quot;prioridad&quot;: 0.8147
+    },
+    {
+      &quot;producto&quot;: &quot;Americano&quot;,
+      &quot;cantidad&quot;: 2,
+      &quot;retiro&quot;: &quot;09:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1829,
+      &quot;prioridad&quot;: 0.7315
+    },
+    {
+      &quot;producto&quot;: &quot;Espresso&quot;,
+      &quot;cantidad&quot;: 1,
+      &quot;retiro&quot;: &quot;09:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1699,
+      &quot;prioridad&quot;: 0.6795
+    },
+    {
+      &quot;producto&quot;: &quot;Espresso&quot;,
+      &quot;cantidad&quot;: 3,
+      &quot;retiro&quot;: &quot;10:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1699,
+      &quot;prioridad&quot;: 0.6795
+    },
+    {
+      &quot;producto&quot;: &quot;Capuchino&quot;,
+      &quot;cantidad&quot;: 2,
+      &quot;retiro&quot;: &quot;10:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1519,
+      &quot;prioridad&quot;: 0.6074
+    },
+    {
+      &quot;producto&quot;: &quot;Capuchino&quot;,
+      &quot;cantidad&quot;: 3,
+      &quot;retiro&quot;: &quot;09:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1519,
+      &quot;prioridad&quot;: 0.6074
+    },
+    {
+      &quot;producto&quot;: &quot;Capuchino&quot;,
+      &quot;cantidad&quot;: 1,
+      &quot;retiro&quot;: &quot;10:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1519,
+      &quot;prioridad&quot;: 0.6074
+    },
+    {
+      &quot;producto&quot;: &quot;Capuchino&quot;,
+      &quot;cantidad&quot;: 4,
+      &quot;retiro&quot;: &quot;09:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1519,
+      &quot;prioridad&quot;: 0.6074
+    },
+    {
+      &quot;producto&quot;: &quot;Chocolate&quot;,
+      &quot;cantidad&quot;: 1,
+      &quot;retiro&quot;: &quot;09:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1519,
+      &quot;prioridad&quot;: 0.6074
+    },
+    {
+      &quot;producto&quot;: &quot;Chocolate&quot;,
+      &quot;cantidad&quot;: 2,
+      &quot;retiro&quot;: &quot;09:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1519,
+      &quot;prioridad&quot;: 0.6074
+    },
+    {
+      &quot;producto&quot;: &quot;Espresso&quot;,
+      &quot;cantidad&quot;: 4,
+      &quot;retiro&quot;: &quot;10:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1407,
+      &quot;prioridad&quot;: 0.5627
+    },
+    {
+      &quot;producto&quot;: &quot;Latte&quot;,
+      &quot;cantidad&quot;: 1,
+      &quot;retiro&quot;: &quot;10:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1407,
+      &quot;prioridad&quot;: 0.5627
+    },
+    {
+      &quot;producto&quot;: &quot;Latte&quot;,
+      &quot;cantidad&quot;: 3,
+      &quot;retiro&quot;: &quot;09:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1407,
+      &quot;prioridad&quot;: 0.5627
+    },
+    {
+      &quot;producto&quot;: &quot;Latte&quot;,
+      &quot;cantidad&quot;: 4,
+      &quot;retiro&quot;: &quot;09:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1407,
+      &quot;prioridad&quot;: 0.5627
+    },
+    {
+      &quot;producto&quot;: &quot;Americano&quot;,
+      &quot;cantidad&quot;: 1,
+      &quot;retiro&quot;: &quot;09:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 4,
+      &quot;prob_fallo&quot;: 0.1253,
+      &quot;prioridad&quot;: 0.5012
+    },
+    {
+      &quot;producto&quot;: &quot;Latte&quot;,
+      &quot;cantidad&quot;: 5,
+      &quot;retiro&quot;: &quot;09:00&quot;,
+      &quot;tarjeta&quot;: &quot;debito&quot;,
+      &quot;fidelizacion&quot;: &quot;inactiva&quot;,
+      &quot;impacto&quot;: 3,
+      &quot;prob_fallo&quot;: 0.1608,
+      &quot;prioridad&quot;: 0.4823
+    },
+    {
+      &quot;producto&quot;: &quot;Capuchino&quot;,
+      &quot;cantidad&quot;: 1,
+      &quot;retiro&quot;: &quot;11:00&quot;,
+      &quot;tarjeta&quot;: &quot;debito&quot;,
+      &quot;fidelizacion&quot;: &quot;inactiva&quot;,
+      &quot;impacto&quot;: 2,
+      &quot;prob_fallo&quot;: 0.113,
+      &quot;prioridad&quot;: 0.226
+    },
+    {
+      &quot;producto&quot;: &quot;Chocolate&quot;,
+      &quot;cantidad&quot;: 4,
+      &quot;retiro&quot;: &quot;10:30&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;inactiva&quot;,
+      &quot;impacto&quot;: 3,
+      &quot;prob_fallo&quot;: 0.0492,
+      &quot;prioridad&quot;: 0.1476
+    },
+    {
+      &quot;producto&quot;: &quot;Americano&quot;,
+      &quot;cantidad&quot;: 3,
+      &quot;retiro&quot;: &quot;10:00&quot;,
+      &quot;tarjeta&quot;: &quot;credito&quot;,
+      &quot;fidelizacion&quot;: &quot;inactiva&quot;,
+      &quot;impacto&quot;: 3,
+      &quot;prob_fallo&quot;: 0.0397,
+      &quot;prioridad&quot;: 0.1192
+    },
+    {
+      &quot;producto&quot;: &quot;Americano&quot;,
+      &quot;cantidad&quot;: 4,
+      &quot;retiro&quot;: &quot;10:30&quot;,
+      &quot;tarjeta&quot;: &quot;debito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 2,
+      &quot;prob_fallo&quot;: 0.0565,
+      &quot;prioridad&quot;: 0.113
+    },
+    {
+      &quot;producto&quot;: &quot;Chocolate&quot;,
+      &quot;cantidad&quot;: 3,
+      &quot;retiro&quot;: &quot;10:00&quot;,
+      &quot;tarjeta&quot;: &quot;debito&quot;,
+      &quot;fidelizacion&quot;: &quot;activa&quot;,
+      &quot;impacto&quot;: 2,
+      &quot;prob_fallo&quot;: 0.0457,
+      &quot;prioridad&quot;: 0.0914
+    },
+    {
+      &quot;producto&quot;: &quot;Espresso&quot;,
+      &quot;cantidad&quot;: 2,
+      &quot;retiro&quot;: &quot;09:30&quot;,
+      &quot;tarjeta&quot;: &quot;debito&quot;,
+      &quot;fidelizacion&quot;: &quot;inactiva&quot;,
+      &quot;impacto&quot;: 1,
+      &quot;prob_fallo&quot;: 0.0194,
+      &quot;prioridad&quot;: 0.0194
+    }
+  ]
+}</pre></details><details><summary>Confiabilidad por módulo</summary><pre>{
+  &quot;origen&quot;: &quot;simulado&quot;,
+  &quot;modulos&quot;: [
+    {
+      &quot;modulo&quot;: &quot;pedidos&quot;,
+      &quot;complejidad&quot;: 5,
+      &quot;uso&quot;: 0.5,
+      &quot;ventanas&quot;: 4,
+      &quot;mae_temporal&quot;: {
+        &quot;exponencial&quot;: 0.39700263381807854,
+        &quot;logaritmico&quot;: 0.39862072544163407,
+        &quot;combinado&quot;: 0.3850842258276331,
+        &quot;combinado_ajustado&quot;: 0.44328224745026135,
+        &quot;ultimo_incremento&quot;: 0.5
+      },
+      &quot;pesos&quot;: [
+        0.5002893972856173,
+        0.49971060271438283
+      ],
+      &quot;incrementos&quot;: [
+        0.4248611524144845,
+        0.6203984690420761
+      ],
+      &quot;fallas_previstas&quot;: 0.3135439336557669,
+      &quot;prob_sin_falla&quot;: 0.7308522692862455
+    },
+    {
+      &quot;modulo&quot;: &quot;busqueda&quot;,
+      &quot;complejidad&quot;: 4,
+      &quot;uso&quot;: 0.35,
+      &quot;ventanas&quot;: 4,
+      &quot;mae_temporal&quot;: {
+        &quot;exponencial&quot;: 0.4480263571685381,
+        &quot;logaritmico&quot;: 0.5037168047086178,
+        &quot;combinado&quot;: 0.476466418208524,
+        &quot;combinado_ajustado&quot;: 0.34115273332893087,
+        &quot;ultimo_incremento&quot;: 0.75
+      },
+      &quot;pesos&quot;: [
+        0.5094334846370345,
+        0.4905665153629655
+      ],
+      &quot;incrementos&quot;: [
+        0.141901702900479,
+        0.2975761689983969
+      ],
+      &quot;fallas_previstas&quot;: 0.08785382926421269,
+      &quot;prob_sin_falla&quot;: 0.9158947439479785
+    },
+    {
+      &quot;modulo&quot;: &quot;fidelizacion&quot;,
+      &quot;complejidad&quot;: 3,
+      &quot;uso&quot;: 0.15,
+      &quot;ventanas&quot;: 4,
+      &quot;mae_temporal&quot;: {
+        &quot;exponencial&quot;: 0.4368872038088264,
+        &quot;logaritmico&quot;: 0.4488398652952591,
+        &quot;combinado&quot;: 0.44305902665368496,
+        &quot;combinado_ajustado&quot;: 0.28185473939785805,
+        &quot;ultimo_incremento&quot;: 0.75
+      },
+      &quot;pesos&quot;: [
+        0.502070996528813,
+        0.49792900347118707
+      ],
+      &quot;incrementos&quot;: [
+        0.1839047744848754,
+        0.2550723563607562
+      ],
+      &quot;fallas_previstas&quot;: 0.03619129430528484,
+      &quot;prob_sin_falla&quot;: 0.9644557809369937
+    }
+  ]
+}</pre></details><details><summary>Comparación</summary><pre>{
+  &quot;origen&quot;: &quot;simulado; sin mediciones de Selenium IDE o WebDriver&quot;,
+  &quot;herramientas&quot;: {
+    &quot;Selenium IDE&quot;: {
+      &quot;media_desarrollo&quot;: 9.5,
+      &quot;varianza_desarrollo&quot;: 3.5,
+      &quot;media_mantenimiento&quot;: 3.8333333333333335,
+      &quot;defectos&quot;: 9,
+      &quot;costo_usd&quot;: 39.0,
+      &quot;beneficio_usd&quot;: 144.0,
+      &quot;roi_6_meses&quot;: 2.6923076923076925
+    },
+    &quot;Jasmine&quot;: {
+      &quot;media_desarrollo&quot;: 6.5,
+      &quot;varianza_desarrollo&quot;: 3.5,
+      &quot;media_mantenimiento&quot;: 2.1666666666666665,
+      &quot;defectos&quot;: 9,
+      &quot;costo_usd&quot;: 23.4,
+      &quot;beneficio_usd&quot;: 144.0,
+      &quot;roi_6_meses&quot;: 5.153846153846154
+    },
+    &quot;Selenium WebDriver&quot;: {
+      &quot;media_desarrollo&quot;: 13,
+      &quot;varianza_desarrollo&quot;: 5.6,
+      &quot;media_mantenimiento&quot;: 4.833333333333333,
+      &quot;defectos&quot;: 9,
+      &quot;costo_usd&quot;: 50.4,
+      &quot;beneficio_usd&quot;: 144.0,
+      &quot;roi_6_meses&quot;: 1.857142857142857
+    }
+  },
+  &quot;friedman&quot;: {
+    &quot;estadistico&quot;: 12.0,
+    &quot;p&quot;: 0.002478752176666357,
+    &quot;alfa&quot;: 0.05
+  },
+  &quot;spearman_desarrollo_mantenimiento&quot;: {
+    &quot;Selenium IDE&quot;: {
+      &quot;rho&quot;: 0.9121593238215745,
+      &quot;p&quot;: 0.01123508794405949
+    },
+    &quot;Jasmine&quot;: {
+      &quot;rho&quot;: 0.9258200997725515,
+      &quot;p&quot;: 0.008049893100837698
+    },
+    &quot;Selenium WebDriver&quot;: {
+      &quot;rho&quot;: 0.9276336570439175,
+      &quot;p&quot;: 0.007665844187473165
+    }
+  }
+}</pre></details></section><script>
+document.querySelector('#estado').addEventListener('change', (evento) => {
+  document.querySelectorAll('tr[data-estado]').forEach(fila => {
+    fila.hidden = evento.target.value !== 'Todas' && fila.dataset.estado !== evento.target.value;
+  });
+});
+</script></html>

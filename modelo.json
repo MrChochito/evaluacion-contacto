@@ -1,0 +1,74 @@
+{
+  "origen": "simulado",
+  "modulos": [
+    {
+      "modulo": "pedidos",
+      "complejidad": 5,
+      "uso": 0.5,
+      "ventanas": 4,
+      "mae_temporal": {
+        "exponencial": 0.39700263381807854,
+        "logaritmico": 0.39862072544163407,
+        "combinado": 0.3850842258276331,
+        "combinado_ajustado": 0.44328224745026135,
+        "ultimo_incremento": 0.5
+      },
+      "pesos": [
+        0.5002893972856173,
+        0.49971060271438283
+      ],
+      "incrementos": [
+        0.4248611524144845,
+        0.6203984690420761
+      ],
+      "fallas_previstas": 0.3135439336557669,
+      "prob_sin_falla": 0.7308522692862455
+    },
+    {
+      "modulo": "busqueda",
+      "complejidad": 4,
+      "uso": 0.35,
+      "ventanas": 4,
+      "mae_temporal": {
+        "exponencial": 0.4480263571685381,
+        "logaritmico": 0.5037168047086178,
+        "combinado": 0.476466418208524,
+        "combinado_ajustado": 0.34115273332893087,
+        "ultimo_incremento": 0.75
+      },
+      "pesos": [
+        0.5094334846370345,
+        0.4905665153629655
+      ],
+      "incrementos": [
+        0.141901702900479,
+        0.2975761689983969
+      ],
+      "fallas_previstas": 0.08785382926421269,
+      "prob_sin_falla": 0.9158947439479785
+    },
+    {
+      "modulo": "fidelizacion",
+      "complejidad": 3,
+      "uso": 0.15,
+      "ventanas": 4,
+      "mae_temporal": {
+        "exponencial": 0.4368872038088264,
+        "logaritmico": 0.4488398652952591,
+        "combinado": 0.44305902665368496,
+        "combinado_ajustado": 0.28185473939785805,
+        "ultimo_incremento": 0.75
+      },
+      "pesos": [
+        0.502070996528813,
+        0.49792900347118707
+      ],
+      "incrementos": [
+        0.1839047744848754,
+        0.2550723563607562
+      ],
+      "fallas_previstas": 0.03619129430528484,
+      "prob_sin_falla": 0.9644557809369937
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "id": "51e69704-55db-4db1-ba62-ab93e2a02a70",
+  "version": "2.0",
+  "name": "Búsqueda binaria - seis escenarios",
+  "url": "http://127.0.0.1:8765",
+  "tests": [
+    {
+      "id": "97fb6672-0ce2-4a94-bfef-c71ca98da7a3",
+      "name": "valor en el medio",
+      "commands": [
+        {
+          "id": "85daa9a6-f3f5-4227-a23d-041fc6376070",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1e9c1f80-aedf-4783-bc97-a634d65c95ad",
+          "comment": "",
+          "command": "type",
+          "target": "id=lista",
+          "targets": [],
+          "value": "1 3 5 7 9"
+        },
+        {
+          "id": "f8798331-6a0c-44a9-bbe5-5d0230164c6b",
+          "comment": "",
+          "command": "type",
+          "target": "id=valor",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "61b196fe-7f7d-451e-8bcb-ebdd3d906c20",
+          "comment": "",
+          "command": "click",
+          "target": "id=buscar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4a0ccb05-2ef4-46bf-a3c6-4a8f7880fa80",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=resultado",
+          "targets": [],
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "59ea660e-7ad6-4947-8da2-599008cda076",
+      "name": "valor a la izquierda",
+      "commands": [
+        {
+          "id": "23a78f62-c6b8-4a8b-80f1-6a7a5db0fc18",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05e05be0-3c7d-4d30-8a7b-b565a9c27b87",
+          "comment": "",
+          "command": "type",
+          "target": "id=lista",
+          "targets": [],
+          "value": "1 3 5 7 9"
+        },
+        {
+          "id": "6a9592f6-ccba-4bfd-9879-14312f0c8b6e",
+          "comment": "",
+          "command": "type",
+          "target": "id=valor",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "37f05541-54f3-43df-b9ae-b812538a6694",
+          "comment": "",
+          "command": "click",
+          "target": "id=buscar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4e840811-f59d-4835-b9db-7163d3c3f9ea",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=resultado",
+          "targets": [],
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "763484e8-c763-401e-9251-2e76f0f7bda9",
+      "name": "valor a la derecha",
+      "commands": [
+        {
+          "id": "d995c826-913a-4e4a-b34a-bb5beb659557",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c609470c-cfdd-4fc2-b676-4c4cbc40ab21",
+          "comment": "",
+          "command": "type",
+          "target": "id=lista",
+          "targets": [],
+          "value": "1 3 5 7 9"
+        },
+        {
+          "id": "164930a9-5b30-459e-901f-845a0f489df3",
+          "comment": "",
+          "command": "type",
+          "target": "id=valor",
+          "targets": [],
+          "value": "9"
+        },
+        {
+          "id": "93fb02c2-61f7-4156-a06a-4000a6342fba",
+          "comment": "",
+          "command": "click",
+          "target": "id=buscar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8d75fcc6-0e23-421a-b711-f554339b732f",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=resultado",
+          "targets": [],
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "96eec905-9282-4e64-b5d1-a39e197c7e54",
+      "name": "valor ausente",
+      "commands": [
+        {
+          "id": "a553a6fd-21bd-4c67-89ca-7d41e797e6d8",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2f9c9b9a-ba61-446a-a286-c78f877f736b",
+          "comment": "",
+          "command": "type",
+          "target": "id=lista",
+          "targets": [],
+          "value": "1 3 5 7 9"
+        },
+        {
+          "id": "119dfebc-c29c-46ab-be19-e6ef23b8101d",
+          "comment": "",
+          "command": "type",
+          "target": "id=valor",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "e2bfc643-86a6-4b1c-a8a7-91f5a72d9b64",
+          "comment": "",
+          "command": "click",
+          "target": "id=buscar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "96064b7f-95f1-4039-9964-1a334067f3c4",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=resultado",
+          "targets": [],
+          "value": "-1"
+        }
+      ]
+    },
+    {
+      "id": "5dc4495b-6b28-49de-8278-68aca091f356",
+      "name": "lista vacía",
+      "commands": [
+        {
+          "id": "a0188a33-ebd8-4875-8811-a2c002efb8c1",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1d3a2726-6588-46c6-93c1-6c2ef3ad7a46",
+          "comment": "",
+          "command": "type",
+          "target": "id=lista",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cb214783-9ee6-4979-ad28-4b1417cfbc6a",
+          "comment": "",
+          "command": "type",
+          "target": "id=valor",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "f68d4160-b860-446b-8237-9bb3c018e859",
+          "comment": "",
+          "command": "click",
+          "target": "id=buscar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c68768fb-f013-48f1-bea6-eaf0123d9632",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=resultado",
+          "targets": [],
+          "value": "-1"
+        }
+      ]
+    },
+    {
+      "id": "d6a90bba-5371-43a3-b867-aa5d0258989e",
+      "name": "duplicados en el centro",
+      "commands": [
+        {
+          "id": "ac51f313-ccc1-4d88-ad67-7b92020ecdf4",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80fbbbbc-0d6d-4acf-9303-09ba0a3f053f",
+          "comment": "",
+          "command": "type",
+          "target": "id=lista",
+          "targets": [],
+          "value": "1 3 3 3 9"
+        },
+        {
+          "id": "6664ce1b-05d2-4160-9981-7b8f42c8dd2a",
+          "comment": "",
+          "command": "type",
+          "target": "id=valor",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "73e6916a-42b8-4597-8548-56db3186d27d",
+          "comment": "",
+          "command": "click",
+          "target": "id=buscar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7a5a3f91-4bb4-40dd-8d7b-55ed44649e3f",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=resultado",
+          "targets": [],
+          "value": "2"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "c59454ac-c1e6-43fa-8ca4-7312829b1fa3",
+      "name": "Escenarios equivalentes",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 30,
+      "tests": [
+        "97fb6672-0ce2-4a94-bfef-c71ca98da7a3",
+        "59ea660e-7ad6-4947-8da2-599008cda076",
+        "763484e8-c763-401e-9251-2e76f0f7bda9",
+        "96eec905-9282-4e64-b5d1-a39e197c7e54",
+        "5dc4495b-6b28-49de-8278-68aca091f356",
+        "d6a90bba-5371-43a3-b867-aa5d0258989e"
+      ]
+    }
+  ],
+  "urls": [
+    "http://127.0.0.1:8765/"
+  ],
+  "plugins": []
+}

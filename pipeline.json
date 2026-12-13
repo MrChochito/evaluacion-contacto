@@ -1,0 +1,56 @@
+[
+  {
+    "etapa": "Análisis estático (ESLint)",
+    "ok": true,
+    "segundos": 0.33,
+    "detalle": "/content/p1s2_busqueda_avanzada.spec.js\n  8:1  warning  Function 'conContrato' has a complexity of 12. Maximum allowed is 5  complexity\n\n✖ 1 problem (0 errors, 1 warning)"
+  },
+  {
+    "etapa": "Unitarias y cobertura (Jasmine + c8)",
+    "ok": true,
+    "segundos": 0.55,
+    "detalle": "Randomized with seed 57208\nStarted\n............\n\n\n12 specs, 0 failures\nFinished in 0.134 seconds\nRandomized with seed 57208 (jasmine --random=true --seed=57208)\n--------------------------------|---------|----------|---------|---------|-------------------\nFile                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n--------------------------------|---------|----------|---------|---------|-------------------\nAll files                       |   99.06 |    98.79 |     100 |   99.06 |                   \n busqueda_binaria.js            |     100 |      100 |     100 |     100 |                   \n p1s1_framework_hibrido.spec.js |     100 |      100 |     100 |     100 |                   \n p1s2_busqueda_avanzada.spec.js |   97.72 |    97.05 |     100 |   97.72 | 27-28             \n--------------------------------|---------|----------|---------|---------|-------------------"
+  },
+  {
+    "etapa": "Mutación (Stryker)",
+    "ok": true,
+    "segundos": 39.39,
+    "detalle": "22:44:59 (7213) INFO ProjectReader Found 1 of 41 file(s) to be mutated.\n22:44:59 (7213) INFO Instrumenter Instrumented 1 source file(s) with 22 mutant(s)\n22:44:59 (7213) INFO ConcurrencyTokenProvider Creating 2 test runner process(es).\n22:44:59 (7213) INFO DryRunExecutor Starting initial test run (jasmine test runner with \"off\" coverage analysis). This may take a while.\n22:45:00 (7213) INFO DryRunExecutor Initial test run succeeded. Ran 12 tests in 0 seconds (net 244 ms, overhead 80 ms).\n\nAll tests\n  ✘ Framework híbrido el espía registra la notificación del pedido (covered 0)\n  ✘ Framework híbrido genera 100 valores del tipo decimal (covered 0)\n  ✘ Framework híbrido conserva el resultado y guarda el historial del espía (covered 0)\n  ✘ Framework híbrido genera valores válidos de cada tipo (covered 0)\n  ✘ Framework híbrido rechaza un tipo o una cantidad inválidos (covered 0)\n  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 1 (covered 0)\n  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 2 (covered 0)\n  ✘ Framework híbrido Subtotal, IVA y redondeo caso de integración 3 (covered 0)\n  ✓ Búsqueda binaria · pruebas basadas en propiedades coincide con la búsqueda lineal sobre la presencia del valor (killed 14)\n  ✘ Búsqueda binaria · pruebas basadas en propiedades encuentra cada valor presente y conserva el arreglo de entrada (covered 0)\n  ✘ Búsqueda binaria · pruebas de contrato acepta listas válidas y admite cualquiera de los índices duplicados (covered 0)\n  ✘ Búsqueda binaria · pruebas de contrato rechaza entradas inválidas (covered 0)\n\n[Survived] ArithmeticOperator\nbusqueda_binaria.js:4:17\n-     let derecha = lista.length - 1; // Define el último índice de la lista.\n+     let derecha = lista.length + 1; // Define el último índice de la lista.\n\n[Survived] EqualityOperator\nbusqueda_binaria.js:15:9\n-       if (lista[medio] < valor) {\n+       if (lista[medio] <= valor) {\n\nRan 6.82 tests per mutant on average.\n---------------------|------------------|----------|-----------|------------|----------|----------|\n                     | % Mutation score |          |           |            |          |          |\nFile                 |  total | covered | # killed | # timeout | # survived | # no cov | # errors |\n---------------------|--------|---------|----------|-----------|------------|----------|----------|\nAll files            |  90.91 |   90.91 |       14 |         6 |          2 |        0 |        0 |\n busqueda_binaria.js |  90.91 |   90.91 |       14 |         6 |          2 |        0 |        0 |\n---------------------|--------|---------|----------|-----------|------------|----------|----------|\n22:45:37 (7213) INFO JsonReporter Your report can be found at: file:///content/reports/mutation/mutation.json\n22:45:37 (7213) INFO MutationTestExecutor Done in 38 seconds."
+  },
+  {
+    "etapa": "Comparación con mutantes controlados",
+    "ok": true,
+    "segundos": 2.25,
+    "detalle": "[{\"nombre\": \"excluir último índice viable\", \"status\": \"Killed\", \"inicial\": \"Survived\"}, {\"nombre\": \"omitir último elemento\", \"status\": \"Killed\", \"inicial\": \"Survived\"}, {\"nombre\": \"devolver la posición siguiente\", \"status\": \"Killed\", \"inicial\": \"Killed\"}, {\"nombre\": \"devolver cero si no se encuentra\", \"status\": \"Killed\", \"inicial\": \"Survived\"}]"
+  },
+  {
+    "etapa": "Métricas avanzadas",
+    "ok": true,
+    "segundos": 1.22,
+    "detalle": "12 pruebas, cinco repeticiones por prueba.\n0 pruebas inestables observadas.\n{\n  ramas_pct: 100,\n  mutacion: 'Stryker',\n  estados: { Survived: 2, Killed: 14, Timeout: 6 },\n  comparacion_controlada: {\n    ramas_inicial_pct: 50,\n    detectados_inicial: 1,\n    detectados_ampliada: 4,\n    total: 4\n  },\n  alcance: 'Cobertura de busqueda_binaria.js, separado de las pruebas.'\n}"
+  },
+  {
+    "etapa": "Combinatorias",
+    "ok": true,
+    "segundos": 0.05,
+    "detalle": "29 casos, 139/139 pares; historial: simulado\nValidación: {'entrenamiento': 125, 'reserva': 42, 'fallas_reserva': 11, 'cortes': [{'k': 5, 'riesgo_manual': 5, 'modelo_y_riesgo': 5}, {'k': 10, 'riesgo_manual': 9, 'modelo_y_riesgo': 7}]}\n{'producto': 'Espresso', 'cantidad': 5, 'retiro': '11:00', 'tarjeta': 'credito', 'fidelizacion': 'activa', 'impacto': 7, 'prob_fallo': 0.9359, 'prioridad': 6.5511}\n{'producto': 'Chocolate', 'cantidad': 5, 'retiro': '10:30', 'tarjeta': 'credito', 'fidelizacion': 'activa', 'impacto': 6, 'prob_fallo': 0.6343, 'prioridad': 3.8059}\n{'producto': 'Capuchino', 'cantidad': 5, 'retiro': '09:30', 'tarjeta': 'credito', 'fidelizacion': 'activa', 'impacto': 6, 'prob_fallo': 0.5812, 'prioridad': 3.4871}\n{'producto': 'Americano', 'cantidad': 5, 'retiro': '10:00', 'tarjeta': 'credito', 'fidelizacion': 'activa', 'impacto': 6, 'prob_fallo': 0.5812, 'prioridad': 3.4871}\n{'producto': 'Latte', 'cantidad': 2, 'retiro': '11:00', 'tarjeta': 'credito', 'fidelizacion': 'activa', 'impacto': 5, 'prob_fallo': 0.6532, 'prioridad': 3.2658}"
+  },
+  {
+    "etapa": "Casos sin código (CSV)",
+    "ok": true,
+    "segundos": 0.03,
+    "detalle": "✓ valor en el medio: esperado 2, obtenido 2\n✓ valor a la izquierda: esperado 0, obtenido 0\n✓ valor a la derecha: esperado 4, obtenido 4\n✓ valor ausente: esperado -1, obtenido -1\n✓ lista vacía: esperado -1, obtenido -1\n✓ duplicados en el centro: esperado 2, obtenido 2"
+  },
+  {
+    "etapa": "Modelo de confiabilidad",
+    "ok": true,
+    "segundos": 0.56,
+    "detalle": "{\n  \"origen\": \"simulado\",\n  \"modulos\": [\n    {\n      \"modulo\": \"pedidos\",\n      \"complejidad\": 5,\n      \"uso\": 0.5,\n      \"ventanas\": 4,\n      \"mae_temporal\": {\n        \"exponencial\": 0.39700263381807854,\n        \"logaritmico\": 0.39862072544163407,\n        \"combinado\": 0.3850842258276331,\n        \"combinado_ajustado\": 0.44328224745026135,\n        \"ultimo_incremento\": 0.5\n      },\n      \"pesos\": [\n        0.5002893972856173,\n        0.49971060271438283\n      ],\n      \"incrementos\": [\n        0.4248611524144845,\n        0.6203984690420761\n      ],\n      \"fallas_previstas\": 0.3135439336557669,\n      \"prob_sin_falla\": 0.7308522692862455\n    },\n    {\n      \"modulo\": \"busqueda\",\n      \"complejidad\": 4,\n      \"uso\": 0.35,\n      \"ventanas\": 4,\n      \"mae_temporal\": {\n        \"exponencial\": 0.4480263571685381,\n        \"logaritmico\": 0.5037168047086178,\n        \"combinado\": 0.476466418208524,\n        \"combinado_ajustado\": 0.34115273332893087,\n        \"ultimo_incremento\": 0.75\n      },\n      \"pesos\": [\n        0.5094334846370345,\n        0.4905665153629655\n      ],\n      \"incrementos\": [\n        0.141901702900479,\n        0.2975761689983969\n      ],\n      \"fallas_previstas\": 0.08785382926421269,\n      \"prob_sin_falla\": 0.9158947439479785\n    },\n    {\n      \"modulo\": \"fidelizacion\",\n      \"complejidad\": 3,\n      \"uso\": 0.15,\n      \"ventanas\": 4,\n      \"mae_temporal\": {\n        \"exponencial\": 0.4368872038088264,\n        \"logaritmico\": 0.4488398652952591,\n        \"combinado\": 0.44305902665368496,\n        \"combinado_ajustado\": 0.28185473939785805,\n        \"ultimo_incremento\": 0.75\n      },\n      \"pesos\": [\n        0.502070996528813,\n        0.49792900347118707\n      ],\n      \"incrementos\": [\n        0.1839047744848754,\n        0.2550723563607562\n      ],\n      \"fallas_previstas\": 0.03619129430528484,\n      \"prob_sin_falla\": 0.9644557809369937\n    }\n  ]\n}"
+  },
+  {
+    "etapa": "Comparación estadística",
+    "ok": true,
+    "segundos": 0.88,
+    "detalle": "{\n  \"origen\": \"simulado; sin mediciones de Selenium IDE o WebDriver\",\n  \"herramientas\": {\n    \"Selenium IDE\": {\n      \"media_desarrollo\": 9.5,\n      \"varianza_desarrollo\": 3.5,\n      \"media_mantenimiento\": 3.8333333333333335,\n      \"defectos\": 9,\n      \"costo_usd\": 39.0,\n      \"beneficio_usd\": 144.0,\n      \"roi_6_meses\": 2.6923076923076925\n    },\n    \"Jasmine\": {\n      \"media_desarrollo\": 6.5,\n      \"varianza_desarrollo\": 3.5,\n      \"media_mantenimiento\": 2.1666666666666665,\n      \"defectos\": 9,\n      \"costo_usd\": 23.4,\n      \"beneficio_usd\": 144.0,\n      \"roi_6_meses\": 5.153846153846154\n    },\n    \"Selenium WebDriver\": {\n      \"media_desarrollo\": 13,\n      \"varianza_desarrollo\": 5.6,\n      \"media_mantenimiento\": 4.833333333333333,\n      \"defectos\": 9,\n      \"costo_usd\": 50.4,\n      \"beneficio_usd\": 144.0,\n      \"roi_6_meses\": 1.857142857142857\n    }\n  },\n  \"friedman\": {\n    \"estadistico\": 12.0,\n    \"p\": 0.002478752176666357,\n    \"alfa\": 0.05\n  },\n  \"spearman_desarrollo_mantenimiento\": {\n    \"Selenium IDE\": {\n      \"rho\": 0.9121593238215745,\n      \"p\": 0.01123508794405949\n    },\n    \"Jasmine\": {\n      \"rho\": 0.9258200997725515,\n      \"p\": 0.008049893100837698\n    },\n    \"Selenium WebDriver\": {\n      \"rho\": 0.9276336570439175,\n      \"p\": 0.007665844187473165\n    }\n  }\n}"
+  }
+]

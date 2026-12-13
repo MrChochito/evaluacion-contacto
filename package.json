@@ -1,0 +1,20 @@
+{
+  "name": "evaluacion-contacto",
+  "private": true,
+  "scripts": {
+    "test": "jasmine --config=jasmine.json",
+    "cobertura": "c8 --reporter=text --reporter=json-summary jasmine --config=jasmine.json",
+    "mutacion": "stryker run",
+    "metricas": "node p1s3_metricas.js",
+    "pipeline": "python p2s2_pipeline.py"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/jasmine-runner": "^10.1.1",
+    "c8": "^12.0.0",
+    "eslint": "^10.14.0",
+    "fast-check": "^4.10.2",
+    "jasmine": "^6.0.0",
+    "espree": "^11.1.0"
+  }
+}

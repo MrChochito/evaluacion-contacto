@@ -1,0 +1,4 @@
+numpy
+scipy
+scikit-learn
+# Opcional, solo en tu computadora para P3·S1: pip install selenium

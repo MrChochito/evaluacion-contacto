@@ -1,0 +1,25 @@
+{
+  "mutantes": [
+    {
+      "nombre": "excluir último índice viable",
+      "status": "Killed",
+      "inicial": "Survived"
+    },
+    {
+      "nombre": "omitir último elemento",
+      "status": "Killed",
+      "inicial": "Survived"
+    },
+    {
+      "nombre": "devolver la posición siguiente",
+      "status": "Killed",
+      "inicial": "Killed"
+    },
+    {
+      "nombre": "devolver cero si no se encuentra",
+      "status": "Killed",
+      "inicial": "Survived"
+    }
+  ],
+  "ramas_inicial_pct": 50
+}

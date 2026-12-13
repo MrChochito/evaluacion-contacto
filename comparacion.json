@@ -1,0 +1,51 @@
+{
+  "origen": "simulado; sin mediciones de Selenium IDE o WebDriver",
+  "herramientas": {
+    "Selenium IDE": {
+      "media_desarrollo": 9.5,
+      "varianza_desarrollo": 3.5,
+      "media_mantenimiento": 3.8333333333333335,
+      "defectos": 9,
+      "costo_usd": 39.0,
+      "beneficio_usd": 144.0,
+      "roi_6_meses": 2.6923076923076925
+    },
+    "Jasmine": {
+      "media_desarrollo": 6.5,
+      "varianza_desarrollo": 3.5,
+      "media_mantenimiento": 2.1666666666666665,
+      "defectos": 9,
+      "costo_usd": 23.4,
+      "beneficio_usd": 144.0,
+      "roi_6_meses": 5.153846153846154
+    },
+    "Selenium WebDriver": {
+      "media_desarrollo": 13,
+      "varianza_desarrollo": 5.6,
+      "media_mantenimiento": 4.833333333333333,
+      "defectos": 9,
+      "costo_usd": 50.4,
+      "beneficio_usd": 144.0,
+      "roi_6_meses": 1.857142857142857
+    }
+  },
+  "friedman": {
+    "estadistico": 12.0,
+    "p": 0.002478752176666357,
+    "alfa": 0.05
+  },
+  "spearman_desarrollo_mantenimiento": {
+    "Selenium IDE": {
+      "rho": 0.9121593238215745,
+      "p": 0.01123508794405949
+    },
+    "Jasmine": {
+      "rho": 0.9258200997725515,
+      "p": 0.008049893100837698
+    },
+    "Selenium WebDriver": {
+      "rho": 0.9276336570439175,
+      "p": 0.007665844187473165
+    }
+  }
+}
